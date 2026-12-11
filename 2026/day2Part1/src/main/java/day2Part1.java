@@ -1,4 +1,6 @@
+import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.Scanner;
 
 public class day2Part1 {
    public void main(String[] args) {
@@ -10,15 +12,12 @@ public class day2Part1 {
        File myFile = new File("src/main/resources/example.txt");
 
        System.out.println();
-       try (Scanner myScanner = new Scanner(File)) {
-           while (myScanner.hasNextChar()) {
-               char c = myScanner.nextChar();
-               System.out.print(c);
-           } catch (FileNotFoundException e) {
-               System.out.println("An error occurred.");
-               e.printStackTrace();
-           }
-           System.out.println();
+       try (Scanner myScanner = new Scanner(myFile)) {
+           String input = myScanner.next();
+           System.out.println(input);
+       } catch (FileNotFoundException e) {
+           System.out.println("An error occurred.");
+           e.printStackTrace();
        }
-   }
+       }
 }
