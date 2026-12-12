@@ -9,7 +9,9 @@ public class day2Part1 {
        String program3 = "vbgyor";
        String program4 = "vvvvvv";
 
-       File myFile = new File("src/main/resources/example.txt");
+       String waypoints = "roygbv";
+
+       File myFile = new File("src/main/resources/input.txt");
 
        System.out.println();
        try (Scanner myScanner = new Scanner(myFile)) {
