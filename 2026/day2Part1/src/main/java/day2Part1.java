@@ -21,5 +21,17 @@ public class day2Part1 {
            System.out.println("An error occurred.");
            e.printStackTrace();
        }
+
+       long distanceSum = 0;
+       for (int i = 0; i < program1.length(); i++) {
+           char c = program1.charAt(i);
+           int instD = 0; // distance for this particular instruction
+           
+           // todo: calculate distance here
+
+           distanceSum += instD;
        }
+       System.out.println(distanceSum);
+
+   }
 }
