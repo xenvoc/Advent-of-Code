@@ -3,7 +3,10 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 public class day2Part1 {
+   public record CurrRes(int wayPos, int instD) {}
+
    public void main(String[] args) {
+       // current position in waypoint and current char's distance
        String program1 = "obbvb";
        String program2 = "roygbv";
        String program3 = "vbgyor";
@@ -23,15 +26,20 @@ public class day2Part1 {
        }
 
        long distanceSum = 0;
+       CurrRes Res = new CurrRes(0, 0);
        for (int i = 0; i < program1.length(); i++) {
            char c = program1.charAt(i);
-           int instD = 0; // distance for this particular instruction
-           
-           // todo: calculate distance here
+           Res = new CurrRes(Res.wayPos, 0);
+           Res = charsDistance(Res, c);
 
-           distanceSum += instD;
+           distanceSum += Res.instD;
        }
        System.out.println(distanceSum);
 
+   }
+
+   public CurrRes charsDistance(CurrRes fRes, char fc) {
+       // dummy version
+       return new CurrRes(0, 0);
    }
 }
