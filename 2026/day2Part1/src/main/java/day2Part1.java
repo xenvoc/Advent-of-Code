@@ -29,7 +29,6 @@ public class day2Part1 {
        CurrRes Res = new CurrRes(0, 0);
        for (int i = 0; i < program1.length(); i++) {
            char c = program1.charAt(i);
-           Res = new CurrRes(Res.wayPos, 0);
            Res = charsDistance(Res, c);
 
            distanceSum += Res.instD;
@@ -39,7 +38,9 @@ public class day2Part1 {
    }
 
    public CurrRes charsDistance(CurrRes fRes, char fc) {
-       // dummy version
-       return new CurrRes(0, 0);
+       int dist = 0;
+       int pos = fRes.wayPos;
+       //dummy result
+       return new CurrRes(pos, dist);
    }
 }
