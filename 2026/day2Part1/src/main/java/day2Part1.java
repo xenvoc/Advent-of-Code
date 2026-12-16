@@ -20,27 +20,34 @@ public class day2Part1 {
        try (Scanner myScanner = new Scanner(myFile)) {
            String input = myScanner.next();
            System.out.println(input);
+
+
+           long distanceSum = 0;
+           CurrRes Res = new CurrRes(0, 0);
+           for (int i = 0; i < program1.length(); i++) {
+               char c = program1.charAt(i);
+               Res = charsDistance(Res, c, input);
+
+               distanceSum += Res.instD;
+           }
+           System.out.println(distanceSum);
+
        } catch (FileNotFoundException e) {
            System.out.println("An error occurred.");
            e.printStackTrace();
        }
 
-       long distanceSum = 0;
-       CurrRes Res = new CurrRes(0, 0);
-       for (int i = 0; i < program1.length(); i++) {
-           char c = program1.charAt(i);
-           Res = charsDistance(Res, c);
-
-           distanceSum += Res.instD;
-       }
-       System.out.println(distanceSum);
 
    }
 
-   public CurrRes charsDistance(CurrRes fRes, char fc) {
-       int dist = 0;
-       int pos = fRes.wayPos;
-       //dummy result
+   public CurrRes charsDistance(CurrRes fRes, char fc, String finput) {
+       int dist = 1;
+       int pos = fRes.wayPos + 1;
+
+       //while (fc != finput.charAt(pos)) {
+
+       //}
+
        return new CurrRes(pos, dist);
    }
 }
