@@ -44,9 +44,9 @@ public class day2Part1 {
        int dist = 1;
        int pos = fRes.wayPos + 1;
 
-       //while (fc != finput.charAt(pos)) {
+       while (fc != finput.charAt(pos)) {
 
-       //}
+       }
 
        return new CurrRes(pos, dist);
    }
