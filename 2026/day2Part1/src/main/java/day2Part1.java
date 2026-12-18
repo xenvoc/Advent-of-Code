@@ -4,6 +4,7 @@ import java.util.Scanner;
 
 public class day2Part1 {
    public record CurrRes(int wayPos, int instD) {}
+    String waypoints = "roygbv";
 
    public void main(String[] args) {
        // current position in waypoint and current char's distance
@@ -11,8 +12,6 @@ public class day2Part1 {
        String program2 = "roygbv";
        String program3 = "vbgyor";
        String program4 = "vvvvvv";
-
-       String waypoints = "roygbv";
 
        File myFile = new File("src/main/resources/input.txt");
 
@@ -42,12 +41,27 @@ public class day2Part1 {
 
    public CurrRes charsDistance(CurrRes fRes, char fc, String finput) {
        int dist = 1;
-       int pos = fRes.wayPos + 1;
+       int pos = posCycle(fRes.wayPos);
 
-       while (fc != finput.charAt(pos)) {
+       // test posCycle
+       pos = 5;
+       pos = posCycle(pos);
+       System.out.println(pos);
 
-       }
+
+       // rework to do ... while and do not cycle pos and dist like I do above
+       //while (fc != finput.charAt(pos)) {
+
+       //}
 
        return new CurrRes(pos, dist);
    }
+
+   // icrement pos, if but keep in range
+   public int posCycle(int fpos) {
+       fpos++;
+       if (fpos > waypoints.length() - 1) fpos = 0;
+       return fpos;
+   }
 }
+
