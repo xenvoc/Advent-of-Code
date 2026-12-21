@@ -59,3 +59,7 @@ public class day2Part1 {
    }
 }
 
+/*
+program1:
+16
+ */
