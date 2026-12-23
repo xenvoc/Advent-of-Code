@@ -12,12 +12,14 @@ public class day2Part1 {
        String program2 = "roygbv";
        String program3 = "vbgyor";
        String program4 = "vvvvvv";
+       String inputProgram = "";
 
        File myFile = new File("src/main/resources/input.txt");
 
        System.out.println();
        try (Scanner myScanner = new Scanner(myFile)) {
            String input = myScanner.next();
+           inputProgram = input;
            System.out.println(input);
        } catch (FileNotFoundException e) {
            System.out.println("An error occurred.");
@@ -26,8 +28,8 @@ public class day2Part1 {
 
        long distanceSum = 0;
        CurrRes Res = new CurrRes(0, 0);
-       for (int i = 0; i < program4.length(); i++) {
-           char c = program4.charAt(i);
+       for (int i = 0; i < inputProgram.length(); i++) {
+           char c = inputProgram.charAt(i);
            Res = charsDistance(Res, c);
 
            distanceSum += Res.instD;
@@ -67,4 +69,6 @@ program3:
 30
 program4:
 35
+input:
+3529
  */
