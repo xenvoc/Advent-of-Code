@@ -26,6 +26,7 @@ public class day2Part1 {
            e.printStackTrace();
        }
 
+       /*
        long distanceSum = 0;
        CurrRes Res = new CurrRes(0, 0);
        for (int i = 0; i < inputProgram.length(); i++) {
@@ -35,6 +36,20 @@ public class day2Part1 {
            distanceSum += Res.instD;
        }
        System.out.println(distanceSum);
+        */
+       // part 2 plan
+       // make dist_sum
+       // make currProgram
+       // while currProgram.length() > 0 {
+       // deduplicate program
+       // for each deduplicated_program_letter {
+       // if current biggest {dist_max = current; letter_current = current }
+       // }
+       // dist_sum += dist_max;
+       // remove letter_current from currProgram
+       // }
+       // sout dist_sum
+
 
    }
 
