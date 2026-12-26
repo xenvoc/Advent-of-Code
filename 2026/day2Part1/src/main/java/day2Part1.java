@@ -12,6 +12,7 @@ public class day2Part1 {
        String program2 = "roygbv";
        String program3 = "vbgyor";
        String program4 = "vvvvvv";
+       String program5 = "rybryb";
        String inputProgram = "";
 
        File myFile = new File("src/main/resources/input.txt");
@@ -38,17 +39,17 @@ public class day2Part1 {
        System.out.println(distanceSum);
         */
        // part 2 plan
-       // make dist_sum
-       // make currProgram
-       // while currProgram.length() > 0 {
-       // deduplicate program
-       // for each deduplicated_program_letter {
-       // if current biggest {dist_max = current; letter_current = current }
-       // }
-       // dist_sum += dist_max;
-       // remove letter_current from currProgram
-       // }
-       // sout dist_sum
+       long dist_sum = 0;
+       String currProgram = program5;
+       while (!currProgram.isEmpty()) {
+           String deduplicate = deduplicateString(currProgram);
+            // for each deduplicated_program_letter {
+            // if current biggest {dist_max = current; letter_current = current }
+            // }
+            // dist_sum += dist_max;
+            // remove letter_current from currProgram
+       }
+       System.out.println(dist_sum);
 
 
    }
