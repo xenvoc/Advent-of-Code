@@ -42,12 +42,21 @@ public class day2Part1 {
        long dist_sum = 0;
        String currProgram = program5;
        while (!currProgram.isEmpty()) {
+           // todo: write nondummy func
            String deduplicate = deduplicateString(currProgram);
-            // for each deduplicated_program_letter {
-            // if current biggest {dist_max = current; letter_current = current }
-            // }
-            // dist_sum += dist_max;
-            // remove letter_current from currProgram
+           int currMax = -1;
+           int currDist= -1;
+           char currLetter = '-';
+            for (int i = 0; i < deduplicate.length(); i++) {
+            //  find curr distance
+            // todo replace dummy:
+            currDist= 0;
+            if (currDist> currMax) {
+                currMax = currDist; currLetter = deduplicate.charAt(i);
+            }
+            }
+            dist_sum += currMax;
+            // todo: remove letter_current from currProgram
        }
        System.out.println(dist_sum);
 
@@ -73,6 +82,10 @@ public class day2Part1 {
        fpos++;
        if (fpos > waypoints.length() - 1) fpos = 0;
        return fpos;
+   }
+
+   public String deduplicateString(String fstr) {
+       return fstr;
    }
 }
 
