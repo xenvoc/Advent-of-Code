@@ -41,22 +41,37 @@ public class day2Part1 {
        // part 2 plan
        long dist_sum = 0;
        String currProgram = program5;
+
+       // todo: is res defined here or inside while? when does it reset?
+       // todo: wayPos is set oustide while;
+       //  moved after each for cycle;
+       // test variant used during for cycle to prevent change in the original
+       // instD nulled before for, set to currMax during, moving happens after while also
+       CurrRes Res = new CurrRes(0, 0);
        while (!currProgram.isEmpty()) {
            // todo: write nondummy func
            String deduplicate = deduplicateString(currProgram);
+
            int currMax = -1;
            int currDist= -1;
            char currLetter = '-';
+           Res = new CurrRes(Res.wayPos, 0);
             for (int i = 0; i < deduplicate.length(); i++) {
-            //  find curr distance
-            // todo replace dummy:
-            currDist= 0;
-            if (currDist> currMax) {
-                currMax = currDist; currLetter = deduplicate.charAt(i);
+                char c = deduplicate.charAt(i);
+
+                // measuring distance
+                CurrRes iRes = new CurrRes(Res.wayPos, 0);
+                iRes = charsDistance(iRes, c);
+                currDist = iRes.instD;
+
+                if (currDist> currMax) {
+                    currMax = currDist; currLetter = c;
+                }
             }
-            }
+            Res = charsDistance(Res, currLetter);
             dist_sum += currMax;
-            // todo: remove letter_current from currProgram
+            // todo: remove currLetter from currProgram, replace dummy
+           currProgram = currProgram;
        }
        System.out.println(dist_sum);
 
