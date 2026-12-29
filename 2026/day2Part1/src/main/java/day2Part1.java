@@ -70,8 +70,8 @@ public class day2Part1 {
             }
             Res = charsDistance(Res, currLetter);
             dist_sum += currMax;
-            // todo: remove currLetter from currProgram, replace dummy
-           currProgram = currProgram;
+            // remove currLetter from currProgram
+           currProgram = currProgram.replaceFirst(String.valueOf(currLetter), "");
        }
        System.out.println(dist_sum);
 
