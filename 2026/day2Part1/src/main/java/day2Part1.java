@@ -42,11 +42,11 @@ public class day2Part1 {
        long dist_sum = 0;
        String currProgram = program5;
 
-       // todo: is res defined here or inside while? when does it reset?
-       // todo: wayPos is set oustide while;
-       //  moved after each for cycle;
-       // test variant used during for cycle to prevent change in the original
-       // instD nulled before for, set to currMax during, moving happens after while also
+       // Res changes:
+       // wayPos is set oustide while;
+       // wayPos and instD changed (advancing) after each for cycle;
+       // test Res copy iRes used during for cycle to prevent change in the original
+       // instD nulled before for, set to currMax during
        CurrRes Res = new CurrRes(0, 0);
        while (!currProgram.isEmpty()) {
            // todo: write nondummy func
