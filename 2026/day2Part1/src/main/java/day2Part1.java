@@ -53,7 +53,7 @@ public class day2Part1 {
            String deduplicate = deduplicateString(currProgram);
 
            int currMax = -1;
-           int currDist= -1;
+           int cur= -1;
            char currLetter = '-';
            Res = new CurrRes(Res.wayPos, 0);
             for (int i = 0; i < deduplicate.length(); i++) {
@@ -62,7 +62,7 @@ public class day2Part1 {
                 // measuring distance
                 CurrRes iRes = new CurrRes(Res.wayPos, 0);
                 iRes = charsDistance(iRes, c);
-                currDist = iRes.instD;
+                int currDist = iRes.instD;
 
                 if (currDist> currMax) {
                     currMax = currDist; currLetter = c;
