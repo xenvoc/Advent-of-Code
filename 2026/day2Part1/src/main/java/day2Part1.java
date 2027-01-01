@@ -53,7 +53,6 @@ public class day2Part1 {
            String deduplicate = deduplicateString(currProgram);
 
            int currMax = -1;
-           int cur= -1;
            char currLetter = '-';
            Res = new CurrRes(Res.wayPos, 0);
             for (int i = 0; i < deduplicate.length(); i++) {
