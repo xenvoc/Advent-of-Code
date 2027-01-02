@@ -1,5 +1,6 @@
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.HashSet;
 import java.util.Scanner;
 
 public class day2Part1 {
@@ -49,7 +50,6 @@ public class day2Part1 {
        // instD nulled before for, set to currMax during
        CurrRes Res = new CurrRes(0, 0);
        while (!currProgram.isEmpty()) {
-           // todo: write nondummy func
            String deduplicate = deduplicateString(currProgram);
 
            int currMax = -1;
@@ -99,11 +99,21 @@ public class day2Part1 {
    }
 
    public String deduplicateString(String fstr) {
-       return fstr;
+       HashSet<Character> extant = new HashSet<>();
+       StringBuilder r = new StringBuilder();
+
+       for (char c : fstr.toCharArray()) {
+           if (!extant.contains(c)) {
+               r.append(c);
+               extant.add(c);
+           }
+       }
+       return r.toString();
    }
 }
 
 /*
+part 1:
 program1:
 16
 program2:
